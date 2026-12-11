@@ -1,1 +1,23 @@
-<!doctype html><html><head><meta charset=utf8><title>placeholder</title></head><body>test</body></html>
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ปักเป้ากินแครอท</title></head>
+<body>
+<script>
+(async () => {
+  const n = 5;
+  const parts = [];
+  for (let i = 0; i < n; i++) {
+    const r = await fetch('p' + i + '.txt');
+    if (!r.ok) throw new Error('load fail ' + i);
+    parts.push(await r.text());
+  }
+  document.open();
+  document.write(parts.join(''));
+  document.close();
+})().catch(e => {
+  document.body.innerHTML = '<p style="font-family:sans-serif;text-align:center;margin-top:40vh;color:#b3261e">โหลดไม่สำเร็จ ลองรีเฟรชอีกครั้ง</p>';
+  console.error(e);
+});
+</script>
+<p style="font-family:sans-serif;text-align:center;margin-top:40vh;color:#5a7491">กำลังโหลด…</p>
+</body></html>
